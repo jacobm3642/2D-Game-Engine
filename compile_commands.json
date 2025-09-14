@@ -1,0 +1,21 @@
+[
+  {
+    "arguments": [
+      "/sbin/clang",
+      "-Wall",
+      "-Werror",
+      "-Wextra",
+      "-I./include",
+      "-DSCREEN_WIDTH=1280",
+      "-DSCREEN_HEIGHT=720",
+      "-D__AVX__",
+      "-c",
+      "-o",
+      "build/obj/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/jacob/code/game_jam",
+    "file": "/home/jacob/code/game_jam/src/main.c",
+    "output": "/home/jacob/code/game_jam/build/obj/main.o"
+  }
+]

@@ -1,0 +1,12 @@
+[entity.player]
+sprite = "./res/sprites/test_cross.tga"
+position = [40, 10]
+collider = "square"
+
+[entity.enemy]
+sprite = "./res/sprites/pink_shade.tga"
+position = [100, 10]
+collider = "circle"
+
+[object.wall]
+health = 100
