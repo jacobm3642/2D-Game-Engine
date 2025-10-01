@@ -1,21 +1,25 @@
 [
   {
     "arguments": [
-      "/sbin/clang",
+      "/nix/store/v5x83y84srr3mzrhwd3ipxjmqv06c4jm-clang-wrapper-11.1.0/bin/clang",
       "-Wall",
       "-Werror",
       "-Wextra",
+      "-mavx2",
+      "-msse2",
       "-I./include",
+      "-O3",
       "-DSCREEN_WIDTH=1280",
       "-DSCREEN_HEIGHT=720",
-      "-D__AVX__",
+      "-DDEBUG",
+      "-g",
       "-c",
       "-o",
-      "build/obj/main.o",
-      "src/main.c"
+      "build/obj/entity_parser.o",
+      "src/entity_parser.c"
     ],
     "directory": "/home/jacob/code/game_jam",
-    "file": "/home/jacob/code/game_jam/src/main.c",
-    "output": "/home/jacob/code/game_jam/build/obj/main.o"
+    "file": "/home/jacob/code/game_jam/src/entity_parser.c",
+    "output": "/home/jacob/code/game_jam/build/obj/entity_parser.o"
   }
 ]

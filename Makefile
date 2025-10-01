@@ -17,7 +17,8 @@ all: $(EXEC)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) $(DEFS) -c $< -o $@
+	bear -- $(CC) $(CFLAGS) $(DEFS) -c $< -o $@
+	
 
 copy-libs:
 	@mkdir -p $(OBJ_DIR)
