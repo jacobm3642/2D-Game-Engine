@@ -2,6 +2,7 @@
 Sprite = "./res/sprites/test_cross.tga"
 Position = [40, 10]
 Collider = "Polygon"
+Hmmmm = 69
 
 [entity.enemy]
 Sprite = "./res/sprites/pink_shade.tga"

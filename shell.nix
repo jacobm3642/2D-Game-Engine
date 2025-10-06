@@ -15,6 +15,7 @@ let
     buildInputs = [
         pkgs.clang-tools
         pkgs.cmake
+        pkgs.gdb
 
         pkgs.gtest
 

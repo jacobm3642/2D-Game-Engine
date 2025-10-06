@@ -8,6 +8,7 @@ void set_circle_collider_to_sprite(Entity *e);
 void set_2d_pos(Entity e, float x, float y);
 void draw_entity(Entity e);
 void draw_point(Entity *e1, Entity *e2, vec2 point);
+void *encapsulate(void *data, size_t size);
 Entity *init_entity_internal(unsigned long long sig);
 void draw_all_entitys();
 

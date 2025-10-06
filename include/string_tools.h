@@ -25,5 +25,6 @@ void inplaceStripWhitespace(char *string);
 void inplaceStripEnds(char *string);
 char **splitString(char *string, char separator, int *substringsCount);
 int countSubstringsArray(char **substrings);
+void freeStringArray(char **substrings, int substringsCount);
 
 #endif // !STRING_TOOLS_H

@@ -6,6 +6,7 @@
 #include "entity_utils.h"
 #include "rendering.h"
 #include "sprites.h"
+#include "update.h"
 #include "utils.h"
 #include "window.h"
 #include <SDL2/SDL.h>
@@ -16,6 +17,7 @@ void load_components() {
                            sprite_deconstructor);
         register_component("Collider", sizeof(Collider), collider_constructor,
                            collider_deconstructor);
+        register_component("Update", sizeof(Update), NULL, NULL);
 }
 
 // should be 640 x 360
@@ -29,7 +31,6 @@ int main() {
 
         unsigned long long sig = PSC_entity;
         Entity *e = genrate_entity_from_path("./res/toml/test.toml", "entity/player");
-        set_2d_pos(*e, 40, 10);
 
         Entity *e2 = genrate_entity_from_path("./res/toml/test.toml", "entity/player");
         set_2d_pos(*e2, 10, 10);
