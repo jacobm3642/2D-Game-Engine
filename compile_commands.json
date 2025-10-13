@@ -15,11 +15,11 @@
       "-g",
       "-c",
       "-o",
-      "build/obj/entity_parser.o",
-      "src/entity_parser.c"
+      "build/obj/main.o",
+      "src/main.c"
     ],
     "directory": "/home/jacob/code/game_jam",
-    "file": "/home/jacob/code/game_jam/src/entity_parser.c",
-    "output": "/home/jacob/code/game_jam/build/obj/entity_parser.o"
+    "file": "/home/jacob/code/game_jam/src/main.c",
+    "output": "/home/jacob/code/game_jam/build/obj/main.o"
   }
 ]

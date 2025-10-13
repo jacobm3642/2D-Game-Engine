@@ -1,1 +1,5 @@
 .cache/
+.envrc
+.direnv/
+.cache/clangd/
+compile_commands.json

@@ -3,12 +3,13 @@
 #include <stdbool.h>
 #include "components.h"
 #include "containers.h"
+#include "hash_table.h"
 typedef void update(Entity *e);
 
 typedef struct Update {
         bool update_set;
         update *update_func_ptr;
-        Con_Hash_Table knowledge;
+        Hash_table_fixed_size knowledge;
 } Update;
 
 void add_knowladge(Entity *e, char *label, void *data);

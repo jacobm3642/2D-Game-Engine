@@ -2,6 +2,7 @@
 #include "basic_datatypes.h"
 #include "components.h"
 #include "containers.h"
+#include "hash_table.h"
 #include <string.h>
 
 void set_update_ptr(Entity *e, update *u)
@@ -17,30 +18,26 @@ void call_update(Entity *e)
         if (!update_component->update_set) {
                 return;
         }
-        if (update_component->knowledge.entries.blob == NULL) {
-                update_component->knowledge = init_hash_table(5, 0.75, NULL, NULL, NULL);
+        if (update_component->knowledge.table == NULL) {
+                update_component->knowledge = init_fixed_size_hash_table(16);
         }
         update_component->update_func_ptr(e);
 }
 
-
-// TODO: write a new hash table for knowledge dict
 void add_knowladge(Entity *e, char *label, void *data)
 {
-        ERROR_MSG("hash table implentation is flawed");
         Update *update_component = (Update *)get_component_by_name("Update", *e);
-        if (update_component->knowledge.entries.blob == NULL) {
-                update_component->knowledge = init_hash_table(5, 0.75, NULL, NULL, NULL);
+        if (update_component->knowledge.table == NULL) {
+                update_component->knowledge = init_fixed_size_hash_table(16);
         }
-        hash_table_insert((void *)label, strlen(label), data, &update_component->knowledge);
+        update_table_value(label, data, update_component->knowledge);
 }
 
 void *get_knowladge(Entity *e, char *label)
 {
-        ERROR_MSG("hash table implentation is flawed");
         Update *update_component = (Update *)get_component_by_name("Update", *e);
-        if (update_component->knowledge.entries.blob == NULL) {
-                return NULL;
+        if (update_component->knowledge.table == NULL) {
+                update_component->knowledge = init_fixed_size_hash_table(16);
         }
-        return hash_table_lookup(label, strlen(label), &update_component->knowledge);
+        return retreve_value(label, update_component->knowledge);
 }

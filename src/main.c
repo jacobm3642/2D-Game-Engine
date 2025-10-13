@@ -4,6 +4,7 @@
 #include "components.h"
 #include "entity_parser.h"
 #include "entity_utils.h"
+#include "hash_table.h"
 #include "rendering.h"
 #include "sprites.h"
 #include "update.h"
