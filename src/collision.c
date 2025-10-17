@@ -1,6 +1,7 @@
 #include "collision.h"
 #include "basic_datatypes.h"
 #include "components.h"
+#include "entity_utils.h"
 #include "math_tooling.h"
 #include "rendering.h"
 #include "utils.h"
@@ -226,6 +227,7 @@ int test_collision(Collider *c1, Collider *c2)
 
 int entity_collision(Entity e1, Entity e2)
 {
+        if (!has_component(&e1, "Collider") || !has_component(&e2, "Collider")) return false;
         Collider *col1 = get_component_by_name("Collider", e1);
         Collider *col2 = get_component_by_name("Collider", e2);
         CollisionResult c = collision_compute(col1, col2);
@@ -362,13 +364,17 @@ void draw_polygon_collider(Collider *c1)
         }
 }
 
-void draw_collider(Collider *c1)
+void draw_collider(Entity *e)
 {
+        if (!has_component(e, "Collider")) return;
+        Collider *c1 = (Collider *)get_component_by_name("Collider", *e);
         if (c1->type == circle) {
+                if (c1->bounding.circle.mCenter == NULL) return;
                 draw_circle(vec2_add(c1->bounding.circle.offset, *c1->bounding.circle.mCenter), c1->bounding.circle.radius, rgb_to_uint32(0, 255, 0));
                 return;
         }
         if (c1->type == polygon) {
+                if (c1->bounding.polygon.mCenter == NULL) return;
                 draw_polygon_collider(c1);
                 return;
         }

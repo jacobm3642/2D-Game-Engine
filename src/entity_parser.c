@@ -10,6 +10,7 @@
 #include "collision.h"
 #include "entity_utils.h"
 #include "basic_datatypes.h"
+#include "update.h"
 
 toml_table_t *get_toml_table(char *filepath)
 {
@@ -91,6 +92,15 @@ void *get_array(toml_table_t *t, char *name, int *len_out)
         return array_out;
 }
 
+void set_sub_field(char *name, toml_table_t *t, Entity *e)
+{
+        if (!strcmp(name, "layer")) {
+                Sprite *s = get_component_by_name("Sprite", *e);
+                s->layer = (float)toml_double_in(t, "layer").u.d;
+                return;
+        }
+}
+
 void set_enitity_value(Entity *e, char *name, toml_table_t *entity_table) 
 {
         switch (get_component_id(name)) {
@@ -108,6 +118,12 @@ void set_enitity_value(Entity *e, char *name, toml_table_t *entity_table)
                 } else {
                                 set_circle_collider_to_sprite(e);
                 }
+                break;
+                case 4: // update
+                init_update(e); 
+                break;
+                default: //pass to subobject fields
+                set_sub_field(name, entity_table, e); 
                 break;
         }
 }

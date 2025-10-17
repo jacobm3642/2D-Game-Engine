@@ -48,6 +48,6 @@ void set_collider_circle(Collider *col);
 void set_collider_mCenter_to_foreign_ptr(Collider *col, vec2 *foreign);
 void set_polygon_points(Collider *c1, vec2 *vec_array, size_t len);
 
-void draw_collider(Collider *c1);
+void draw_collider(Entity *e);
 
 #endif // !COLLISION_H

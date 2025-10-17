@@ -11,6 +11,7 @@
 #include "utils.h"
 #include "window.h"
 #include <SDL2/SDL.h>
+#include <stdio.h>
 #include <unistd.h>
 
 void load_components() {
@@ -21,40 +22,53 @@ void load_components() {
         register_component("Update", sizeof(Update), NULL, NULL);
 }
 
+void move(Entity *e) {
+        float speed = *(float *)get_knowladge(e, "speed");
+        vec2 *pos = get_pos_vec2_from_entity(*e);
+        pos->x -= speed * *(double *)get_knowladge(e, "deltatime");
+}
+
 // should be 640 x 360
 
 int main() {
+        // init the env
         Window_ctx win_ctx;
         Event_ctx event_ctx = {0};
         init_window_ctx(&win_ctx);
         load_components();
         
-
-        unsigned long long sig = PSC_entity;
+        // load some entitys
         Entity *e = genrate_entity_from_path("./res/toml/test.toml", "entity/player");
 
         Entity *e2 = genrate_entity_from_path("./res/toml/test.toml", "entity/player");
         set_2d_pos(*e2, 10, 10);
 
-        Entity *e3 = init_entity_internal(sig);
-        read_tga("./res/sprites/pink_shade.tga",
-                 (Sprite *)get_component_by_name("Sprite", *e3));
-        set_2d_pos(*e3, 10, 10);
+        genrate_entity_from_path("./res/toml/test.toml", "entity/shade");
 
-        Sprite *s = get_component_by_name("Sprite", *e3);
-        s->layer = 1;
+        // set up deltatime
 
-        vec2 *pos = get_pos_vec2_from_entity(*e);
+        Uint64 NOW = SDL_GetPerformanceCounter();
+        Uint64 LAST = 0;
+        double deltaTime = 0;
+        
+        // config an entity
+
+        float speed = 100;
+
+        add_knowladge(e, "speed", &speed);
+        add_knowladge(e, "deltatime", &deltaTime);
+        set_update_ptr(e, move);
 
         event_ctx.running = 1;
 
-        float speed = 0.1;
-
         while (event_ctx.running) {
 
-                handle_events(&event_ctx);
+                LAST = NOW;
+                NOW = SDL_GetPerformanceCounter();
 
-                pos->x -= speed;
+                deltaTime = (double)(((NOW - LAST)*1000 / (double)SDL_GetPerformanceFrequency()) * 0.001);
+
+                handle_events(&event_ctx);
 
                 clear_world_space();
 
@@ -67,10 +81,12 @@ int main() {
                         }
                 }
 
+                update_all_entitys(); 
+
                 draw_all_entitys();
 
-                draw_collider(get_component_by_name("Collider", *e));
-                draw_collider(get_component_by_name("Collider", *e2));
+                draw_collider(e);
+                draw_collider(e2);
 
                 write_world_space_to_pixel_space();
                 SDL_UpdateWindowSurface(win_ctx.window);

@@ -2,7 +2,12 @@
 Sprite = "./res/sprites/test_cross.tga"
 Position = [40, 10]
 Collider = "Polygon"
-Hmmmm = 69
+Update = True
+
+[entity.shade]
+Sprite = "./res/sprites/pink_shade.tga"
+Position = [10, 10]
+layer = 1
 
 [entity.enemy]
 Sprite = "./res/sprites/pink_shade.tga"

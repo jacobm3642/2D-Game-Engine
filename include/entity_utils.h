@@ -11,6 +11,8 @@ void draw_point(Entity *e1, Entity *e2, vec2 point);
 void *encapsulate(void *data, size_t size);
 Entity *init_entity_internal(unsigned long long sig);
 void draw_all_entitys();
+void update_all_entitys();
+int has_component(Entity *e, char *component_name);
 
 
 #endif  // INCLUDE/home/jacob/code/game_jam/includeentity_utilsentity_utils.h_

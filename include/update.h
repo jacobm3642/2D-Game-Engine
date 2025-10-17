@@ -16,6 +16,6 @@ void add_knowladge(Entity *e, char *label, void *data);
 void call_update(Entity *e);
 void set_update_ptr(Entity *e, update *u);
 void *get_knowladge(Entity *e, char *label);
-
+void init_update(Entity *e);
 
 #endif // !UPDATE_H

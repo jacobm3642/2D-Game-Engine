@@ -4,14 +4,25 @@
 #include "sprites.h"
 #include "collision.h"
 #include "math_tooling.h"
+#include "update.h"
 #include "utils.h"
 #include "rendering.h"
 #include "containers.h"
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
 Con_Linked_List entitys = {.vaild = false};
+
+int has_component(Entity *e, char *component_name)
+{
+        int id = get_component_id(component_name);
+        if (id == -1) return false;
+        uint64_t components_mask = e->component_signature;
+        unsigned long long mask = 1ULL << id;
+        return (components_mask & mask) >> id;
+}
 
 void *encapsulate(void *data, size_t size)
 {
@@ -41,6 +52,7 @@ void set_2d_pos(Entity e, float x, float y)
 
 void draw_entity(Entity e)
 {
+        if (!has_component(&e, "Position")) return;
         copy_sprite_to_world(get_component_by_name("Sprite", e), *get_pos_vec2_from_entity(e));
 }
 
@@ -48,21 +60,34 @@ void draw_all_entitys()
 {
         Entity *e;
         while ((e = (Entity *)sequential_access_linked_list(&entitys)) != NULL) {
-                draw_entity(*e);
+                if (has_component(e, "Sprite")) {
+                        draw_entity(*e);
+                }
+        }
+}
+
+void update_all_entitys()
+{
+        Entity *e;
+        while ((e = (Entity *)sequential_access_linked_list(&entitys)) != NULL) {
+                if (has_component(e, "Update")) {
+                        call_update(e);
+                }
         }
 }
 
 void fit_collider_to_square_sprite(Entity *e)
 {
+        if (!has_component(e, "Sprite") || !has_component(e, "Collider")) return;
         vec2 *pos = get_pos_vec2_from_entity(*e);
         Sprite *s = (Sprite *)get_component_by_name("Sprite", *e);
         vec2 shift = {(float)s->height/2-1, (float)s->width/2-1};
         Collider *c = (Collider *)get_component_by_name("Collider", *e);
-        
+
         set_collider_polygon(c);
-        
+
         vec2 v[4] = {{-1, 1}, {1, 1}, {1, -1}, {-1, -1}};
-        
+
         mat2 r45 = mat2_identity((float)s->width/2);
 
         apply_transform(v, 4, r45);
@@ -76,11 +101,12 @@ void fit_collider_to_square_sprite(Entity *e)
 
 void set_circle_collider_to_sprite(Entity *e)
 {
+        if (!has_component(e, "Sprite") || !has_component(e, "Collider")) return;
         vec2 *pos = get_pos_vec2_from_entity(*e);
         Collider *c = (Collider *)get_component_by_name("Collider", *e);
         Sprite *s = (Sprite *)get_component_by_name("Sprite", *e);
         vec2 shift = {(float)s->height/2-1, (float)s->width/2-1};
-        
+
         c->bounding.circle.radius = shift.x + 1;
         c->bounding.circle.offset = shift;
 
