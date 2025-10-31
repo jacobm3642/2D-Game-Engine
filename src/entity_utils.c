@@ -15,6 +15,11 @@
 
 Con_Linked_List entitys = {.vaild = false};
 
+Con_Linked_List get_entitys_ll()
+{
+        return entitys;
+}
+
 int has_component(Entity *e, char *component_name)
 {
         int id = get_component_id(component_name);
